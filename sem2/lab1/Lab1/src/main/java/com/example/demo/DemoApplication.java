@@ -11,3 +11,8 @@ public class DemoApplication {
 	}
 
 }
+// Invoke-RestMethod -Uri "http://localhost:8080/messages" -Method Delete Очистка
+
+// Invoke-RestMethod -Uri "http://localhost:8080/messages" `
+//  -Method Post -ContentType "text/plain; charset=utf-8" `    Сообщение
+//  -Body "Текст!"
