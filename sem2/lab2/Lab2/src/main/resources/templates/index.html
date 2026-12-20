@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Список задач</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main>
+    <h1>Список задач</h1>
+    <div class="columns">
+        <section>
+            <h2>Новая задача</h2>
+            <p class="error" role="alert" th:if="${taskError}" th:text="${taskError}"></p>
+            <form class="fields" th:action="@{/addTask}" method="post">
+                <label for="title">Название</label>
+                <input id="title" name="title" required maxlength="120" th:value="${taskTitle}">
+                <label for="description">Описание</label>
+                <textarea id="description" name="description" rows="3" th:text="${taskDescription}"></textarea>
+                <label for="categoryId">Категория</label>
+                <select id="categoryId" name="categoryId">
+                    <option value="">Без категории</option>
+                    <option th:each="category : ${categories}" th:value="${category.id()}"
+                            th:selected="${taskCategoryId == category.id()}" th:text="${category.name()}"></option>
+                </select>
+                <button type="submit">Добавить задачу</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Категории</h2>
+            <p class="error" role="alert" th:if="${categoryError}" th:text="${categoryError}"></p>
+            <form class="fields" th:action="@{/addCategory}" method="post">
+                <label for="name">Название категории</label>
+                <input id="name" name="name" required maxlength="80" placeholder="Например, Учеба"
+                       th:value="${categoryName}">
+                <button type="submit">Создать категорию</button>
+            </form>
+            <ul class="categories" th:if="${!categories.isEmpty()}">
+                <li th:each="category : ${categories}" th:text="${category.name()}"></li>
+            </ul>
+        </section>
+    </div>
+
+    <section>
+        <h2>Мои задачи</h2>
+        <p th:if="${tasks.isEmpty()}">Задач пока нет.</p>
+        <ul class="tasks" th:unless="${tasks.isEmpty()}">
+            <li th:each="task : ${tasks}">
+                <h3 th:text="${task.title()}"></h3>
+                <p class="description" th:unless="${task.description().isEmpty()}" th:text="${task.description()}"></p>
+                <p class="details">
+                    <span th:text="${task.category() == null ? 'Без категории' : task.category().name()}"></span>
+                    <span th:text="${task.completed() ? 'Выполнена' : 'К выполнению'}"></span>
+                </p>
+                <div class="actions">
+                    <form th:action="@{/updateTask/{id}(id=${task.id()})}" method="post">
+                        <input type="hidden" name="completed" th:value="${!task.completed()}">
+                        <button class="secondary" type="submit"
+                                th:text="${task.completed() ? 'Вернуть в работу' : 'Отметить выполненной'}"></button>
+                    </form>
+                    <form th:action="@{/deleteTask/{id}(id=${task.id()})}" method="post">
+                        <button class="danger" type="submit">Удалить</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>
