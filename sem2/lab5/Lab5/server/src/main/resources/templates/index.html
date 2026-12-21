@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Список задач</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main>
+    <header class="actions">
+        <h1>Список задач</h1>
+        <form th:action="@{/logout}" method="post">
+            <span th:text="${username}"></span>
+            <button type="submit" class="secondary">Выйти</button>
+        </form>
+    </header>
+    <p><a th:href="@{/login-history}">Мои входы</a></p>
+    <p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+    <div class="columns">
+        <section>
+            <h2>Новая задача</h2>
+            <form class="fields" th:action="@{/addTask}" method="post">
+                <label for="title">Название</label>
+                <input id="title" name="title" maxlength="120" required>
+                <label for="description">Описание</label>
+                <textarea id="description" name="description" rows="3"></textarea>
+                <label for="priority">Приоритет</label>
+                <select id="priority" name="priority">
+                    <option th:each="priority : ${priorities}" th:value="${priority.name()}"
+                            th:selected="${priority.name() == 'NORMAL'}" th:text="${priority.label}"></option>
+                </select>
+                <label for="categoryId">Категория</label>
+                <select id="categoryId" name="categoryId">
+                    <option value="">Без категории</option>
+                    <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+                </select>
+                <button type="submit">Добавить задачу</button>
+            </form>
+        </section>
+        <section>
+            <h2>Категории</h2>
+            <form class="fields" th:if="${canCreateCategory}" th:action="@{/addCategory}" method="post">
+                <label for="name">Название категории</label>
+                <input id="name" name="name" maxlength="80" required>
+                <button type="submit">Создать категорию</button>
+            </form>
+            <p th:if="${categories.isEmpty()}">Категорий пока нет.</p>
+            <ul class="categories">
+                <li th:each="category : ${categories}" th:text="${category.name}"></li>
+            </ul>
+        </section>
+    </div>
+    <section>
+        <h2>Задачи</h2>
+        <p th:if="${tasks.isEmpty()}">Задач пока нет.</p>
+        <ul class="tasks">
+            <li th:each="item : ${tasks}" th:with="task=${item.task()}">
+                <h3 th:text="${task.title}"></h3>
+                <p class="description" th:text="${task.description}"></p>
+                <p class="details">
+                    <span th:text="${task.completed ? 'Выполнена' : 'К выполнению'}"></span>
+                    <span th:text="${task.priority.label}"></span>
+                    <span th:text="${task.category == null ? 'Без категории' : task.category.name}"></span>
+                    <span th:text="${task.owner.username}"></span>
+                    <span th:text="${task.createdAt}"></span>
+                </p>
+                <div class="actions" th:if="${canModerate}">
+                    <form th:action="@{/updateTask/{id}(id=${task.id})}" method="post">
+                        <input type="hidden" name="completed" th:value="${!task.completed}">
+                        <button class="secondary" type="submit"
+                                th:text="${task.completed ? 'Вернуть в работу' : 'Отметить выполненной'}"></button>
+                    </form>
+                    <form th:action="@{/deleteTask/{id}(id=${task.id})}" method="post">
+                        <button class="danger" type="submit">Удалить</button>
+                    </form>
+                </div>
+                <h4>Подзадачи</h4>
+                <ul>
+                    <li th:each="subtask : ${item.subtasks()}">
+                        <span th:text="${subtask.description}"></span>
+                        <span th:text="${subtask.completed ? 'Выполнена' : 'К выполнению'}"></span>
+                        <form th:if="${canModerate}" th:action="@{/tasks/{id}/subtasks/{sid}(id=${task.id},sid=${subtask.id})}" method="post">
+                            <input type="hidden" name="completed" th:value="${!subtask.completed}">
+                            <button class="secondary" type="submit"
+                                    th:text="${subtask.completed ? 'Вернуть в работу' : 'Отметить выполненной'}"></button>
+                        </form>
+                    </li>
+                </ul>
+                <form class="fields" th:if="${canModerate}" th:action="@{/tasks/{id}/subtasks(id=${task.id})}" method="post">
+                    <label th:for="|subtask-${task.id}|">Описание подзадачи</label>
+                    <input th:id="|subtask-${task.id}|" name="description" maxlength="500" required>
+                    <button class="secondary" type="submit">Добавить подзадачу</button>
+                </form>
+            </li>
+        </ul>
+    </section>
+    <section th:if="${canModerate and !historyIds.isEmpty()}">
+        <h2>История задач</h2>
+        <ul class="categories">
+            <li th:each="id : ${historyIds}"><a th:href="@{/tasks/{id}/history(id=${id})}" th:text="|Задача №${id}|"></a></li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>
