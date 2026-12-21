@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мои входы</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main>
+    <p><a th:href="@{/}">К списку задач</a></p>
+    <section>
+        <h1>Мои входы</h1>
+        <ul class="tasks">
+            <li th:each="login : ${logins}">
+                <time th:text="${login.loggedInAt}"></time>
+                <span th:text="${login.ipAddress}"></span>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

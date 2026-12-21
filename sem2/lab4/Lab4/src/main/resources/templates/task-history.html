@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>История задачи</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main>
+    <p><a th:href="@{/}">К списку задач</a></p>
+    <section>
+        <h1 th:text="|История задачи №${taskId}|"></h1>
+        <p th:if="${changes.isEmpty()}">Изменений пока нет.</p>
+        <ul class="tasks">
+            <li th:each="change : ${changes}">
+                <h2 th:text="${change.changedAt}"></h2>
+                <div class="columns">
+                    <div><h3>До изменения</h3><pre th:text="${change.oldState ?: 'Задача создана'}"></pre></div>
+                    <div><h3>После изменения</h3><pre th:text="${change.newState}"></pre></div>
+                </div>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>
