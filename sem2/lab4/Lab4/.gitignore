@@ -1,0 +1,4 @@
+/target/
+/lab4-local.properties
+.postgresql-data/
+/.lab4-postgres-home

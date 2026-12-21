@@ -1,0 +1,3 @@
+Пользователь	user			user-demo
+Модератор	moderator		moderator-demo
+Менеджер 	category-manager	category-demo
