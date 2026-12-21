@@ -71,7 +71,11 @@ public class LoginForm extends JFrame {
                     } catch (ExecutionException exception) {
                         Throwable cause = exception.getCause();
                         status.setText(cause instanceof ConnectException
+<<<<<<< HEAD
                                 ? "Сервер не запущен." : cause.getMessage());
+=======
+                                ? "Сначала запусти сервер Lab5." : cause.getMessage());
+>>>>>>> 22f4536e3bfb00b63d42182da653b0a03e2cf1bf
                     } finally {
                         login.setEnabled(true);
                     }
@@ -89,7 +93,11 @@ public class LoginForm extends JFrame {
             try {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
             } catch (ReflectiveOperationException | UnsupportedLookAndFeelException ignored) {
+<<<<<<< HEAD
 
+=======
+                // Use the built-in Swing look and feel.
+>>>>>>> 22f4536e3bfb00b63d42182da653b0a03e2cf1bf
             }
             new LoginForm(port).setVisible(true);
         });
