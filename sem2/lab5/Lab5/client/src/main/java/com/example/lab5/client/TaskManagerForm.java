@@ -48,10 +48,7 @@ public class TaskManagerForm extends JFrame {
         button(toolbar, "Добавить", this::addTask);
         button(toolbar, "Обновить", this::refresh);
         if (session.canModerate()) {
-<<<<<<< HEAD
             button(toolbar, "Сменить статус", this::changeStatus);
-=======
->>>>>>> 22f4536e3bfb00b63d42182da653b0a03e2cf1bf
             button(toolbar, "Удалить", this::deleteTask);
             button(toolbar, "История задач", this::showTaskHistory);
         }
@@ -192,7 +189,6 @@ public class TaskManagerForm extends JFrame {
         }
     }
 
-<<<<<<< HEAD
     private void changeStatus() {
         TaskApi.Task task = selected();
         if (task == null) {
@@ -205,8 +201,6 @@ public class TaskManagerForm extends JFrame {
         }, this::display);
     }
 
-=======
->>>>>>> 22f4536e3bfb00b63d42182da653b0a03e2cf1bf
     private void deleteTask() {
         TaskApi.Task task = selected();
         if (task == null) {

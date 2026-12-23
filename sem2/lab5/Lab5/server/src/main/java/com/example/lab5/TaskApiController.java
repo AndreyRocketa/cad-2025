@@ -59,7 +59,6 @@ public class TaskApiController {
                 input.categoryId(), authentication.getName());
     }
 
-<<<<<<< HEAD
     @PutMapping(path = "/tasks/{id}/status", consumes = "application/json")
     @PreAuthorize("hasRole('MODERATOR')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -70,8 +69,6 @@ public class TaskApiController {
         tasks.setCompleted(id, input.completed());
     }
 
-=======
->>>>>>> 22f4536e3bfb00b63d42182da653b0a03e2cf1bf
     @DeleteMapping("/tasks/{id}")
     @PreAuthorize("hasRole('MODERATOR')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -110,10 +107,7 @@ public class TaskApiController {
     public record SessionResponse(String username, String email, String role) { }
     public record CategoryResponse(long id, String name) { }
     public record CreateTask(String title, String description, Priority priority, Long categoryId) { }
-<<<<<<< HEAD
     public record TaskStatus(Boolean completed) { }
-=======
->>>>>>> 22f4536e3bfb00b63d42182da653b0a03e2cf1bf
     public record LoginResponse(String date, String ipAddress) { }
     public record HistoryResponse(String date, String oldState, String newState) { }
     public record SubtaskResponse(long id, String description, boolean completed) { }

@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">Задачи Lab6</string>
+    <string name="login_title">Вход в Lab6</string>
+    <string name="login_hint">Войди под своей учётной записью из Lab5.</string>
+    <string name="username">Логин</string>
+    <string name="password">Пароль</string>
+    <string name="sign_in">Войти</string>
+    <string name="logout">Выйти</string>
+    <string name="refresh">Обновить</string>
+    <string name="tasks_title">Задачи</string>
+    <string name="session_line">%1$s · %2$s</string>
+    <string name="empty">Список задач пуст.</string>
+    <string name="loading">Загрузка…</string>
+    <string name="logging_in">Проверяем учётные данные…</string>
+    <string name="login_required">Введи логин и пароль.</string>
+    <string name="invalid_login">Сервер отклонил логин или пароль.</string>
+    <string name="session_expired">Сеанс завершён. Войди снова.</string>
+    <string name="forbidden">Доступ запрещён сервером.</string>
+    <string name="offline">Сервер недоступен. Проверь, запущен ли Lab5 на компьютере.</string>
+    <string name="timeout">Сервер не ответил вовремя. Попробуй ещё раз.</string>
+    <string name="bad_response">Не удалось прочитать ответ сервера.</string>
+    <string name="http_error">Ошибка сервера (HTTP %1$d).</string>
+    <string name="done">Выполнена</string>
+    <string name="pending">К выполнению</string>
+    <string name="no_category">Без категории</string>
+    <string name="no_description">Описание отсутствует.</string>
+    <string name="unknown">—</string>
+    <string name="metadata">%1$s · %2$s</string>
+    <string name="details">Автор: %1$s\nСоздана: %2$s\nКатегория: %3$s\nПриоритет: %4$s\nСтатус: %5$s\n\n%6$s</string>
+    <string name="subtasks">Подзадачи</string>
+    <string name="priority_high">Высокий приоритет</string>
+    <string name="priority_normal">Обычный приоритет</string>
+    <string name="priority_low">Низкий приоритет</string>
+    <string name="role_user">Пользователь</string>
+    <string name="role_moderator">Модератор</string>
+    <string name="role_category_manager">Менеджер категорий</string>
+    <string name="close">Закрыть</string>
+    <plurals name="task_count">
+        <item quantity="one">%d задача</item>
+        <item quantity="few">%d задачи</item>
+        <item quantity="many">%d задач</item>
+        <item quantity="other">%d задач</item>
+    </plurals>
+</resources>

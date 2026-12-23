@@ -76,14 +76,11 @@ public class TaskApi {
         send("POST", "/api/tasks", json.writeValueAsString(draft));
     }
 
-<<<<<<< HEAD
     public void setCompleted(long id, boolean completed) throws IOException, InterruptedException {
         send("PUT", "/api/tasks/" + id + "/status",
                 json.writeValueAsString(java.util.Map.of("completed", completed)));
     }
 
-=======
->>>>>>> 22f4536e3bfb00b63d42182da653b0a03e2cf1bf
     public void delete(long id) throws IOException, InterruptedException {
         send("DELETE", "/api/tasks/" + id, null);
     }
@@ -107,10 +104,6 @@ public class TaskApi {
                 .header("Accept", "application/json")
                 .header("Authorization", authorization);
         if (!"GET".equals(method)) {
-<<<<<<< HEAD
-=======
-            // Basic authentication can rotate the cookie after each request.
->>>>>>> 22f4536e3bfb00b63d42182da653b0a03e2cf1bf
             Csrf csrf = json.readValue(send("GET", "/api/csrf", null), Csrf.class);
             request.header(csrf.headerName(), csrf.token());
         }

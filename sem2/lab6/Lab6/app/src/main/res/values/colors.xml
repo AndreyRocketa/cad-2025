@@ -1,0 +1,12 @@
+<resources>
+    <color name="primary">#186653</color>
+    <color name="background">#F1F5F2</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#132B25</color>
+    <color name="muted">#466158</color>
+    <color name="line">#D9E5DD</color>
+    <color name="error">#A32938</color>
+    <color name="done_bg">#D8F1E5</color>
+    <color name="pending_bg">#F4E8D0</color>
+    <color name="pending_ink">#694B15</color>
+</resources>
